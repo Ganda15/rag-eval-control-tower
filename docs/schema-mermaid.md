@@ -42,3 +42,18 @@ flowchart LR
     Metrics --> Langfuse
     Metrics --> Alerts[Regression Alerts]
 ```
+
+## Guardrails
+
+```mermaid
+flowchart TD
+    Input[Question / Ticket] --> G1[Input Guardrails: PII, injection, finance advice, hors sujet]
+    G1 -->|Bloque| Refus[Refus explique + escalade humain]
+    G1 -->|OK| Agents[Multi-agents A2A]
+    Agents --> G2[Retrieval Guardrails: sources autorisees, citations obligatoires]
+    G2 --> G3[SQL Guardrails: SELECT allowlist, LIMIT, injection refusee]
+    G3 --> G4[Output Guardrails: phrases non sourcees supprimees, confiance faible refus]
+    G4 --> JEV[JEV Judge]
+    JEV -->|PASS| Answer[Reponse]
+    JEV -->|REVISE/ESCALATE| Human[Validation humaine]
+```
