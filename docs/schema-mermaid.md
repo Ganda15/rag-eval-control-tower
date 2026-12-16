@@ -72,3 +72,37 @@ flowchart TD
     Rights --> DPA[Registre traitements + DPA]
     PII --> NoTrain[Pas entrainement sur donnees client sans accord]
 ```
+
+## Mes 21 competences RNCP37827 — autre facon
+
+Certification Developpeur IA obtenue decembre 2026, 21/21 competences validees.
+
+```mermaid
+mindmap
+  root((21 competences))
+    Data
+      Collecte donnees
+      Nettoyage donnees
+      SQL PostgreSQL
+      Pipelines data
+      Big data Parquet PySpark
+    IA
+      Machine learning
+      Deep learning bases
+      LLM prompts
+      RAG embeddings
+      Agents LangGraph
+      MCP A2A
+    Produit
+      API FastAPI
+      Frontend integration
+      Docker deploiement
+      Git GitHub Actions
+      Tests evaluation
+      Observabilite Langfuse
+    Confiance
+      Guardrails
+      RGPD securite
+      Documentation
+      Presentation metier
+```
