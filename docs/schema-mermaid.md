@@ -26,3 +26,19 @@ flowchart TD
     API --> LF[Langfuse Traces Cout Latence]
     OUT --> EXP[Rapport Export]
 ```
+
+## A2A + Metrics
+
+```mermaid
+flowchart LR
+    Router -->|A2A task| Retriever
+    Router -->|A2A task| SQLAgent
+    Retriever -->|A2A result + citations| Writer
+    SQLAgent -->|A2A result + audit| Writer
+    Writer -->|A2A draft| Verifier
+    Verifier -->|A2A verified| JEV
+    JEV -->|PASS/REVISE/ESCALATE| Human
+    JEV --> Metrics[Metrics: faithfulness, relevance, Recall@K, hallucination, cost, latency, refusal, disagreement]
+    Metrics --> Langfuse
+    Metrics --> Alerts[Regression Alerts]
+```
