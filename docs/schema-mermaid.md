@@ -57,3 +57,18 @@ flowchart TD
     JEV -->|PASS| Answer[Reponse]
     JEV -->|REVISE/ESCALATE| Human[Validation humaine]
 ```
+
+## RGPD
+
+```mermaid
+flowchart TD
+    Data[Donnees utilisateur] --> Consent[Consentement / base legale]
+    Consent --> Minimisation[Minimisation: seulement necessaire]
+    Minimisation --> PII[Detection et masquage PII]
+    PII --> EU[Hebergement UE / sous-traitants listes]
+    EU --> Access[Acces role-based + audit log]
+    Access --> Retention[Duree conservation + suppression]
+    Retention --> Rights[Droits: acces, rectification, effacement, export]
+    Rights --> DPA[Registre traitements + DPA]
+    PII --> NoTrain[Pas entrainement sur donnees client sans accord]
+```
